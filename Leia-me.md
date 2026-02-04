@@ -1,33 +1,55 @@
-# Transportadora - API REST (Spring Boot + PostgreSQL)
+# 🚚 Transportadora - API REST (Spring Boot + PostgreSQL)
 
 API REST para gerenciamento de entregas de uma transportadora, com cadastro de caminhões e motoristas.
-Inclui regra de negócio para impedir que um caminhão tenha mais de uma entrega ativa ao mesmo tempo.
 
-## Tecnologias
+O sistema possui regras de negócio que impedem que um caminhão tenha mais de uma entrega ativa ao mesmo tempo (status PENDENTE ou EM_TRANSITO).
+
+Projeto desenvolvido utilizando boas práticas com Spring Boot, JPA e Maven.
+
+---
+
+## 📌 Funcionalidades
+
+- Cadastro de entregas
+- Listagem de entregas
+- Associação de caminhão e motorista
+- Atualização de status da entrega
+- Regra de negócio:
+    - Um caminhão não pode ter mais de uma entrega ativa
+- Persistência em banco PostgreSQL
+- Testes via Postman
+
+---
+
+## 🛠 Tecnologias Utilizadas
+
 - Java 17
 - Spring Boot 4.0.2
 - Maven
 - Spring Web MVC
 - Spring Data JPA (Hibernate)
 - PostgreSQL
-- Postman (para testes de endpoints)
+- Postman
 
-## Requisitos
-- Java 17 instalado
-- PostgreSQL instalado e rodando
-- (Opcional) Postman
+---
 
-## Configuração do Banco de Dados
-Crie um database no PostgreSQL:
+## 📋 Requisitos
 
-- Nome: `transportadora`
+Antes de executar o projeto, é necessário ter instalado:
 
-Configure o `application.properties` (ou `application.yml`) com seus dados:
+- Java JDK 17+
+- Maven
+- PostgreSQL
+- Git (opcional)
+- Postman (opcional para testes)
 
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/transportadora
-spring.datasource.username=postgres
-spring.datasource.password=********
+---
 
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+## ⚙️ Configuração do Banco de Dados
+
+### 1️⃣ Criar o banco no PostgreSQL
+
+Abra o pgAdmin ou terminal e execute:
+
+```sql
+CREATE DATABASE transportadora;
